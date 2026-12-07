@@ -16,7 +16,7 @@ const CHAPTERS = [
 
 const ROTATIONS = [-3, 2.5, -1.5, 3, -2.5, 1.5, -1, 2];
 /** Auto-scroll speed in pixels per second. Lower = slower, dreamier. */
-const AUTO_SPEED = 55;
+const AUTO_SPEED = 90;
 const ROSE = ["#c4566b", "#e7a1ae", "#8a2438", "#f3c9cf", "#b8925a"];
 
 export function Love() {
@@ -63,7 +63,8 @@ export function Love() {
 
     const stopPoint = () => {
       const end = document.getElementById("finale");
-      if (!end) return document.documentElement.scrollHeight - window.innerHeight;
+      if (!end)
+        return document.documentElement.scrollHeight - window.innerHeight;
       const r = end.getBoundingClientRect();
       return r.top + window.scrollY + r.height / 2 - window.innerHeight / 2;
     };
@@ -111,7 +112,11 @@ export function Love() {
   const toggleMusic = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) audio.play().then(() => setPlaying(true)).catch(() => {});
+    if (audio.paused)
+      audio
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => {});
     else {
       audio.pause();
       setPlaying(false);
@@ -151,7 +156,10 @@ export function Love() {
         <Hero />
 
         {CHAPTERS.map((c) => (
-          <section key={c.numeral} className="relative mx-auto max-w-5xl px-5 py-16 sm:py-24">
+          <section
+            key={c.numeral}
+            className="relative mx-auto max-w-5xl px-5 py-16 sm:py-24"
+          >
             <header data-reveal className="reveal mb-14 text-center sm:mb-20">
               <p className="font-serif text-sm uppercase tracking-[0.5em] text-rose">
                 Chapter {c.numeral}
@@ -199,11 +207,15 @@ export function Love() {
           aria-label={auto ? "Pause auto-scroll" : "Start auto-scroll"}
           className="fixed bottom-8 left-5 z-40 flex items-center gap-2 rounded-full bg-white/75 px-4 py-2 font-serif text-sm italic text-cocoa shadow-[0_8px_24px_-10px_rgba(70,20,30,0.5)] backdrop-blur transition hover:bg-white"
         >
-          <span className="text-[10px] not-italic text-rose">{auto ? "❚❚" : "▼"}</span>
+          <span className="text-[10px] not-italic text-rose">
+            {auto ? "❚❚" : "▼"}
+          </span>
           {auto ? "pause scroll" : "auto scroll"}
         </button>
       )}
-      {lightbox && <Lightbox slide={lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox && (
+        <Lightbox slide={lightbox} onClose={() => setLightbox(null)} />
+      )}
     </div>
   );
 }
@@ -217,7 +229,9 @@ function Envelope({ phase, onOpen }: { phase: Phase; onOpen: () => void }) {
       style={{ opacity: phase === "leaving" ? 0 : 1 }}
     >
       <div className="text-center">
-        <p className="anim-rise font-hand text-3xl text-wine/80">To Bunmi, with love</p>
+        <p className="anim-rise font-hand text-3xl text-wine/80">
+          To Bunmi, with love
+        </p>
 
         <button
           onClick={onOpen}
@@ -228,7 +242,9 @@ function Envelope({ phase, onOpen }: { phase: Phase; onOpen: () => void }) {
           <span className="env-back" />
           <span className="env-letter">
             <span className="font-script text-4xl text-wine">Just Because</span>
-            <span className="mt-1 font-serif text-sm italic text-cocoa/70">for you, my love</span>
+            <span className="mt-1 font-serif text-sm italic text-cocoa/70">
+              for you, my love
+            </span>
           </span>
           <span className="env-front" />
           <span className="env-flap" />
@@ -265,7 +281,9 @@ function Hero() {
         food, and every mirror selfie that led us here.
       </p>
       <div className="anim-rise absolute bottom-10 flex flex-col items-center gap-2 text-cocoa/50 [animation-delay:1200ms]">
-        <span className="font-serif text-xs uppercase tracking-[0.4em]">Scroll</span>
+        <span className="font-serif text-xs uppercase tracking-[0.4em]">
+          Scroll
+        </span>
         <span className="scroll-cue h-10 w-px bg-gradient-to-b from-rose to-transparent" />
       </div>
     </section>
@@ -376,13 +394,22 @@ function JustBecause() {
   const [sent, setSent] = useState(false);
 
   return (
-    <section id="finale" className="relative flex min-h-[90dvh] flex-col items-center justify-center px-6 py-20 text-center">
+    <section
+      id="finale"
+      className="relative flex min-h-[90dvh] flex-col items-center justify-center px-6 py-20 text-center"
+    >
       {sent && <Confetti key={String(sent)} colors={ROSE} />}
 
-      <p data-reveal className="reveal font-serif text-sm uppercase tracking-[0.5em] text-rose">
+      <p
+        data-reveal
+        className="reveal font-serif text-sm uppercase tracking-[0.5em] text-rose"
+      >
         One last thing
       </p>
-      <h2 data-reveal className="reveal mt-3 font-script text-6xl text-wine sm:text-7xl">
+      <h2
+        data-reveal
+        className="reveal mt-3 font-script text-6xl text-wine sm:text-7xl"
+      >
         This one&apos;s yours
       </h2>
 
@@ -404,13 +431,23 @@ function JustBecause() {
               d="M16 28.5S1 19.6 1 9.4C1 4.7 4.6 1 9 1c2.9 0 5.4 1.6 7 4 1.6-2.4 4.1-4 7-4 4.4 0 8 3.7 8 8.4 0 10.2-15 19.1-15 19.1Z"
               fill="url(#heart-fill)"
             />
-            <path d="M7 6.5c-1.6.6-2.8 2.2-3 4" stroke="#fff" strokeOpacity=".45" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+            <path
+              d="M7 6.5c-1.6.6-2.8 2.2-3 4"
+              stroke="#fff"
+              strokeOpacity=".45"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              fill="none"
+            />
           </svg>
         </button>
       </div>
 
       {!sent ? (
-        <p data-reveal className="reveal mt-10 font-serif text-lg italic text-cocoa/70">
+        <p
+          data-reveal
+          className="reveal mt-10 font-serif text-lg italic text-cocoa/70"
+        >
           tap the heart ♡
         </p>
       ) : (
@@ -439,12 +476,21 @@ function Flourish() {
       aria-hidden
     >
       <path d="M2 12 H80 M120 12 H198" />
-      <path d="M100 19 C 90 12, 86 6, 92 4 C 96 3, 99 6, 100 8 C 101 6, 104 3, 108 4 C 114 6, 110 12, 100 19 Z" fill="currentColor" />
+      <path
+        d="M100 19 C 90 12, 86 6, 92 4 C 96 3, 99 6, 100 8 C 101 6, 104 3, 108 4 C 114 6, 110 12, 100 19 Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
 
-function MusicDisc({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
+function MusicDisc({
+  playing,
+  onToggle,
+}: {
+  playing: boolean;
+  onToggle: () => void;
+}) {
   return (
     <button
       onClick={onToggle}
@@ -466,7 +512,13 @@ function MusicDisc({ playing, onToggle }: { playing: boolean; onToggle: () => vo
   );
 }
 
-function Lightbox({ slide, onClose }: { slide: PhotoSlide; onClose: () => void }) {
+function Lightbox({
+  slide,
+  onClose,
+}: {
+  slide: PhotoSlide;
+  onClose: () => void;
+}) {
   const close = useCallback(() => onClose(), [onClose]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
@@ -487,7 +539,9 @@ function Lightbox({ slide, onClose }: { slide: PhotoSlide; onClose: () => void }
         sizes="90vw"
         className="anim-pop h-auto max-h-[78dvh] w-auto max-w-full rounded-lg shadow-2xl"
       />
-      <p className="max-w-xl text-center font-hand text-3xl text-blush">{slide.caption}</p>
+      <p className="max-w-xl text-center font-hand text-3xl text-blush">
+        {slide.caption}
+      </p>
       <button className="absolute right-5 top-5 font-serif text-sm uppercase tracking-[0.3em] text-blush/70 hover:text-blush">
         Close ✕
       </button>
@@ -526,7 +580,9 @@ function Petals() {
       sway: Math.random() * Math.PI * 2,
       rot: Math.random() * Math.PI,
       vr: -0.015 + Math.random() * 0.03,
-      color: ["#e7a1ae", "#d9788b", "#f3c9cf", "#c4566b"][Math.floor(Math.random() * 4)],
+      color: ["#e7a1ae", "#d9788b", "#f3c9cf", "#c4566b"][
+        Math.floor(Math.random() * 4)
+      ],
       alpha: 0.35 + Math.random() * 0.4,
     }));
 
@@ -551,7 +607,14 @@ function Petals() {
         // A soft petal: two curves meeting at a point
         ctx.moveTo(0, -p.s);
         ctx.bezierCurveTo(p.s * 0.9, -p.s * 0.6, p.s * 0.6, p.s * 0.7, 0, p.s);
-        ctx.bezierCurveTo(-p.s * 0.6, p.s * 0.7, -p.s * 0.9, -p.s * 0.6, 0, -p.s);
+        ctx.bezierCurveTo(
+          -p.s * 0.6,
+          p.s * 0.7,
+          -p.s * 0.9,
+          -p.s * 0.6,
+          0,
+          -p.s,
+        );
         ctx.fill();
         ctx.restore();
       }
@@ -565,5 +628,11 @@ function Petals() {
     };
   }, []);
 
-  return <canvas ref={ref} className="pointer-events-none fixed inset-0 z-[5] h-full w-full" aria-hidden />;
+  return (
+    <canvas
+      ref={ref}
+      className="pointer-events-none fixed inset-0 z-[5] h-full w-full"
+      aria-hidden
+    />
+  );
 }
