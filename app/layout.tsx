@@ -19,11 +19,11 @@ const hand = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Happy Birthday, my love ♥",
+  title: "Just because ♥",
   description: "A little love letter for Bunmi.",
   openGraph: {
-    title: "Happy Birthday, Bunmi ♥",
-    description: "A little love letter, sealed with a kiss.",
+    title: "For you, Bunmi ♥",
+    description: "No occasion. No reason. Just because.",
     images: ["/photos/19.jpg"],
   },
 };

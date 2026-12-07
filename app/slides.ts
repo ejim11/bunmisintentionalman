@@ -34,8 +34,9 @@ export const slides: PhotoSlide[] = [
     src: "/photos/4.jpg",
     width: 952,
     height: 1585,
-    label: "The Pull Up",
-    caption: "Then the sweet boy actually pulled up… and that face said it all.",
+    label: "The Surprise",
+    caption:
+      "Had to surprise the baby girl. Thank God I wasn't surprised while surprising her.",
   },
   {
     src: "/photos/5.jpg",

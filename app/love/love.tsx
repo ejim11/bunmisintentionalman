@@ -52,7 +52,7 @@ export function Love() {
   };
 
   // Cinematic auto-scroll. Pauses while she scrolls or touches the page,
-  // picks up again a few seconds later, and stops at the birthday cake.
+  // picks up again a few seconds later, and stops at the heart at the end.
   useEffect(() => {
     if (!auto || lightbox) return;
     let raf = 0;
@@ -62,9 +62,9 @@ export function Love() {
     let resumeTimer: ReturnType<typeof setTimeout> | undefined;
 
     const stopPoint = () => {
-      const wish = document.getElementById("wish");
-      if (!wish) return document.documentElement.scrollHeight - window.innerHeight;
-      const r = wish.getBoundingClientRect();
+      const end = document.getElementById("finale");
+      if (!end) return document.documentElement.scrollHeight - window.innerHeight;
+      const r = end.getBoundingClientRect();
       return r.top + window.scrollY + r.height / 2 - window.innerHeight / 2;
     };
 
@@ -183,7 +183,7 @@ export function Love() {
         ))}
 
         <Letter />
-        <Wish />
+        <JustBecause />
 
         <footer className="pb-16 pt-4 text-center">
           <p className="font-hand text-2xl text-wine/70">
@@ -227,8 +227,8 @@ function Envelope({ phase, onOpen }: { phase: Phase; onOpen: () => void }) {
         >
           <span className="env-back" />
           <span className="env-letter">
-            <span className="font-script text-4xl text-wine">Happy Birthday</span>
-            <span className="mt-1 font-serif text-sm italic text-cocoa/70">my love</span>
+            <span className="font-script text-4xl text-wine">Just Because</span>
+            <span className="mt-1 font-serif text-sm italic text-cocoa/70">for you, my love</span>
           </span>
           <span className="env-front" />
           <span className="env-flap" />
@@ -251,13 +251,13 @@ function Hero() {
   return (
     <section className="relative flex min-h-dvh flex-col items-center justify-center px-6 text-center">
       <p className="anim-rise font-serif text-sm uppercase tracking-[0.5em] text-rose [animation-delay:200ms]">
-        For my baby girl
+        To the girl with the contagious smile
       </p>
       <h1 className="anim-rise mt-4 font-script text-7xl leading-[1.1] text-wine [animation-delay:400ms] sm:text-9xl">
-        Happy Birthday
+        My Sweet Bunmi
       </h1>
-      <p className="anim-rise font-serif text-5xl italic text-cocoa [animation-delay:600ms] sm:text-7xl">
-        Bunmi
+      <p className="anim-rise font-serif text-4xl italic text-cocoa [animation-delay:600ms] sm:text-6xl">
+        my favourite everything
       </p>
       <Flourish />
       <p className="anim-rise mx-auto mt-6 max-w-lg font-serif text-xl leading-relaxed text-cocoa/80 [animation-delay:800ms] sm:text-2xl">
@@ -357,11 +357,12 @@ function Letter() {
             this. I don&apos;t take a single moment of it for granted.
           </p>
           <p>
-            Today is all about you. I hope this year is soft on you, loud with
-            joy, and full of everything you&apos;ve been praying for. I&apos;ll
-            be right here, keeping promises, the way I always do.
+            There&apos;s no special occasion today. I just wanted you to know
+            how much you mean to me, and how much I love what we&apos;re
+            building. I&apos;ll be right here, keeping promises, the way I
+            always do.
           </p>
-          <p>Happy birthday, my baby.</p>
+          <p>Love you, my baby girl.</p>
         </div>
         <p className="mt-10 text-right font-serif text-xl italic text-cocoa/80">
           Forever yours,
@@ -372,45 +373,53 @@ function Letter() {
   );
 }
 
-function Wish() {
-  const [blown, setBlown] = useState(false);
+function JustBecause() {
+  const [sent, setSent] = useState(false);
 
   return (
-    <section id="wish" className="relative flex min-h-[90dvh] flex-col items-center justify-center px-6 py-20 text-center">
-      {blown && <Confetti colors={ROSE} />}
+    <section id="finale" className="relative flex min-h-[90dvh] flex-col items-center justify-center px-6 py-20 text-center">
+      {sent && <Confetti key={String(sent)} colors={ROSE} />}
 
       <p data-reveal className="reveal font-serif text-sm uppercase tracking-[0.5em] text-rose">
         One last thing
       </p>
       <h2 data-reveal className="reveal mt-3 font-script text-6xl text-wine sm:text-7xl">
-        {blown ? "May it all come true" : "Make a wish, my love"}
+        {sent ? "I love you" : "This one's yours"}
       </h2>
 
-      <div data-reveal className="reveal mt-14">
-        <Cake blown={blown} />
+      <div data-reveal className="reveal mt-12">
+        <button
+          onClick={() => setSent(true)}
+          aria-label="Tap the heart"
+          className="big-heart"
+          data-sent={sent || undefined}
+        >
+          <svg viewBox="0 0 32 29" width="190" height="172" aria-hidden>
+            <defs>
+              <linearGradient id="heart-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#d9667c" />
+                <stop offset="1" stopColor="#8a2438" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M16 28.5S1 19.6 1 9.4C1 4.7 4.6 1 9 1c2.9 0 5.4 1.6 7 4 1.6-2.4 4.1-4 7-4 4.4 0 8 3.7 8 8.4 0 10.2-15 19.1-15 19.1Z"
+              fill="url(#heart-fill)"
+            />
+            <path d="M7 6.5c-1.6.6-2.8 2.2-3 4" stroke="#fff" strokeOpacity=".45" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+          </svg>
+        </button>
       </div>
 
-      {!blown ? (
-        <button
-          data-reveal
-          onClick={() => setBlown(true)}
-          className="reveal mt-14 rounded-full bg-wine px-8 py-3.5 font-serif text-lg italic text-blush shadow-[0_12px_30px_-10px_rgba(109,26,43,0.7)] transition hover:bg-rose active:scale-95"
-        >
-          Close your eyes, wish, then blow ✨
-        </button>
+      {!sent ? (
+        <p data-reveal className="reveal mt-10 font-serif text-lg italic text-cocoa/70">
+          tap the heart ♡
+        </p>
       ) : (
-        <div className="anim-rise mt-12 max-w-md">
+        <div className="anim-rise mt-10 max-w-md">
           <p className="font-serif text-2xl italic leading-relaxed text-cocoa">
-            Whatever you wished for, I&apos;ll be right here helping it come
-            true.
+            No occasion. No reason. Just you, and how lucky I am to have you.
           </p>
-          <p className="mt-4 font-hand text-3xl text-wine">Happy birthday, Bunmi ♥</p>
-          <button
-            onClick={() => setBlown(false)}
-            className="mt-6 font-serif text-sm italic text-cocoa/50 underline-offset-4 hover:underline"
-          >
-            relight the candle
-          </button>
+          <p className="mt-4 font-hand text-3xl text-wine">Always, Adim x</p>
         </div>
       )}
     </section>
@@ -418,24 +427,6 @@ function Wish() {
 }
 
 /* ───────────────────────── Pieces ───────────────────────── */
-
-function Cake({ blown }: { blown: boolean }) {
-  return (
-    <div className="cake relative mx-auto h-[230px] w-[260px]" data-blown={blown || undefined}>
-      <div className="candle">
-        <span className="flame" />
-        <span className="smoke" />
-      </div>
-      <div className="tier tier-top">
-        <span className="drip" />
-      </div>
-      <div className="tier tier-bottom">
-        <span className="dots" />
-      </div>
-      <div className="plate" />
-    </div>
-  );
-}
 
 function Flourish() {
   return (
