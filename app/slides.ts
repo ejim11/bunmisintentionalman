@@ -137,7 +137,7 @@ export const slides: PhotoSlide[] = [
     width: 1200,
     height: 1600,
     label: "Those Eyes",
-    caption: "Let's just give it to ourselves… why your eyes are like this?",
+    caption: "Let's just keep it to ourselves why your eyes are like this.",
   },
   {
     src: "/photos/19.jpg",
