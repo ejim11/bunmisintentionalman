@@ -1,12 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export", // ← Auto-generates static 'out' folder (replaces deprecated 'next export')
+  trailingSlash: true, // Makes / redirect to /index.html
+  images: { unoptimized: true }, // Required for static (disables next/image opt)
   turbopack: {
     rules: {
       "*.css": {
