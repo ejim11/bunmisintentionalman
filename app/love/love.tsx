@@ -362,10 +362,9 @@ function Letter() {
             building. I&apos;ll be right here, keeping promises, the way I
             always do.
           </p>
-          <p>Love you, my baby girl.</p>
         </div>
         <p className="mt-10 text-right font-serif text-xl italic text-cocoa/80">
-          Forever yours,
+          Your real and intentional man,
         </p>
         <p className="text-right font-script text-5xl text-wine">Adim x</p>
       </div>
@@ -384,7 +383,7 @@ function JustBecause() {
         One last thing
       </p>
       <h2 data-reveal className="reveal mt-3 font-script text-6xl text-wine sm:text-7xl">
-        {sent ? "I love you" : "This one's yours"}
+        This one&apos;s yours
       </h2>
 
       <div data-reveal className="reveal mt-12">
