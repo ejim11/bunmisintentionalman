@@ -1,15 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Caveat,
-  Cormorant_Garamond,
-  Inter,
-  JetBrains_Mono,
-  Pinyon_Script,
-  Playfair_Display,
-} from "next/font/google";
+import { Caveat, Cormorant_Garamond, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 
-// Love letter (home page)
 const serif = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
@@ -23,21 +15,6 @@ const script = Pinyon_Script({
 });
 const hand = Caveat({
   variable: "--font-caveat",
-  subsets: ["latin"],
-});
-
-// Case file (/case)
-const display = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-});
-const sans = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-const mono = JetBrains_Mono({
-  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
@@ -59,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${script.variable} ${hand.variable} ${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${serif.variable} ${script.variable} ${hand.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Confetti } from "../confetti";
 import { slides, type PhotoSlide } from "../slides";
@@ -190,12 +189,6 @@ export function Love() {
           <p className="font-hand text-2xl text-wine/70">
             made with all my love, by Adim
           </p>
-          <Link
-            href="/case"
-            className="mt-3 inline-block font-serif text-sm italic text-cocoa/50 underline-offset-4 hover:underline"
-          >
-            open the case file →
-          </Link>
         </footer>
       </main>
 
